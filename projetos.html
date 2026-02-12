@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projetos | Giovana Hatten</title>
+    <link rel="shortcut icon" href="assets/icon.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">&lt; Giovana Hatten /&gt;</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projetos.html">Projetos</a></li>
+        </ul>
+    </nav>
+
+    <section class="projects-container">
+        <h2>Meus Projetos</h2>
+        
+        <div class="filter-container">
+            <button class="filter-btn active" onclick="filtrar('all')">Todos</button>
+            <button class="filter-btn" onclick="filtrar('Python')">Python</button>
+            <button class="filter-btn" onclick="filtrar('Web')">Web</button>
+        </div>
+
+        <div id="github-projects" class="projects-grid">
+            <p class="loading">Carregando...</p>
+        </div>
+    </section>
+    
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, { threshold: 0.1 });
+
+        function aplicarAnimacao() {
+            document.querySelectorAll('.project-card').forEach((card) => {
+                card.style.opacity = "0";
+                card.style.transform = "translateY(20px)";
+                card.style.transition = "all 0.6s ease-out";
+                observer.observe(card);
+            });
+        }
+        
+        window.aplicarAnimacao = aplicarAnimacao;
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

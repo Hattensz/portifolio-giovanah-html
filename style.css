@@ -1,0 +1,398 @@
+/* Importando uma fonte mais moderna */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+    --bg-dark: #222831;
+    --bg-card: #2c3440;
+    --accent-purple: #5453D3;
+    --accent-hover: #4342b5;
+    --text-main: #EEEEEE;
+    --text-muted: #adb5bd;
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Scrollbar Personalizada (Sutil) */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--bg-card);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-purple);
+}
+
+/* Navegação */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 8%;
+    background: rgba(34, 40, 49, 0.95);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-family: 'Fira Code', monospace;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--accent-purple);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+/* Estilo para os botões do Menu com linha animada */
+nav ul li {
+    position: relative;
+}
+
+nav a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 5px 0;
+    transition: var(--transition);
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--accent-purple);
+    transition: width 0.3s ease-in-out;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+nav a:hover {
+    color: var(--accent-purple);
+}
+
+.hero-btns {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Estilos específicos para a Home */
+.profile-container {
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+.profile-pic {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--accent-purple);
+    box-shadow: 0 0 20px rgba(84, 83, 211, 0.3);
+    transition: var(--transition);
+}
+
+.profile-pic:hover {
+    transform: scale(1.05);
+    border-color: #fff;
+}
+
+.hero {
+    height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8%;
+}
+
+.hero-content {
+    max-width: 800px;
+    text-align: center;
+}
+
+.badge {
+    background: rgba(84, 83, 211, 0.1);
+    color: var(--accent-purple);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem); /* Fonte que se ajusta ao tamanho da tela */
+    margin: 1.5rem 0;
+    line-height: 1.1;
+}
+
+.text-purple {
+    color: var(--accent-purple);
+}
+
+.hero p {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.btn-main {
+    background: var(--accent-purple);
+    color: white;
+    padding: 15px 35px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.btn-secondary {
+    border: 1px solid var(--accent-purple);
+    color: var(--text-main);
+    padding: 15px 35px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-secondary:hover {
+    background: rgba(84, 83, 211, 0.05);
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Grid de Projetos */
+.projects-container {
+    padding: 4rem 8%;
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    display: inline-block;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: var(--accent-purple);
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+    margin-top: 3rem;
+}
+
+/* Cards Estilizados */
+.project-card {
+    background: var(--bg-card);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: var(--transition);
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent-purple);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.project-card h3 {
+    font-family: 'Fira Code', monospace;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: var(--text-main);
+}
+
+.project-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+
+/* Tags de Linguagem */
+.tags {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.tags span {
+    font-size: 0.75rem;
+    font-family: 'Fira Code', monospace;
+    padding: 4px 12px;
+    background: rgba(84, 83, 211, 0.1);
+    color: var(--accent-purple);
+    border-radius: 4px;
+    border: 1px solid rgba(84, 83, 211, 0.3);
+}
+
+/* Botões */
+.btn-repo {
+    background: var(--accent-purple);
+    color: #fff;
+    text-align: center;
+    padding: 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.btn-repo:hover {
+    background: var(--accent-hover);
+    letter-spacing: 1px;
+}
+
+.card-preview {
+    background: #1a1c22;
+    border-radius: 8px 8px 0 0;
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    margin: -2rem -2rem 1.5rem -2rem;
+    overflow: hidden;
+    border-bottom: 2px solid var(--accent-purple);
+}
+
+.window-title {
+    scale: 16/9;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-family: 'Fira Code', monospace;
+    margin-left: 10px;
+}
+
+.preview-content {
+    flex-grow: 1;
+    background: #0d1117;
+    position: relative;
+    overflow: hidden;
+}
+
+iframe {
+    width: 200%; 
+    height: 200%;
+    border: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: scale(0.5);
+    transform-origin: top left;
+    pointer-events: none; 
+}
+
+.project-card:hover iframe {
+    pointer-events: auto;
+}
+
+/* Estilo do Terminal para Python */
+.terminal-body {
+    padding: 15px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8rem;
+    text-align: left;
+    width: 100%;
+}
+
+.code-line span { color: var(--accent-purple); font-weight: bold; }
+.code-line-output { color: var(--text-muted); display: block; margin-top: 5px; font-style: italic; }
+
+.card-preview {
+    overflow: hidden;
+}
+
+.filter-container {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    justify-content: center;
+}
+
+.filter-btn {
+    background: transparent;
+    border: 1px solid var(--accent-purple);
+    color: var(--text-main);
+    padding: 8px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8rem;
+    transition: var(--transition);
+}
+
+.filter-btn:hover, .filter-btn.active {
+    background: var(--accent-purple);
+    color: white;
+    box-shadow: 0 0 15px rgba(84, 83, 211, 0.4);
+}
+
+.colab-tag {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: var(--text-main) !important;
+    border: 1px dashed var(--accent-purple) !important;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+}
